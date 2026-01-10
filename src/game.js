@@ -20,17 +20,12 @@ export default class Game {
 
     playerTurn() {
         this.ui.renderGameBoards();
-
-        for (let cell of this.ui.enemyBoardDiv.children) {
-            cell.addEventListener('click', this.ui.displayAttackOnEnemyGrid)
-        }
+        this.ui.toggleEnemyGridEventListener(true);
     }
 
     computerTurn() {
         if (!this.isGameOver()) {
-            for (let cell of this.ui.enemyBoardDiv.children) {
-                cell.removeEventListener('click', this.ui.displayAttackOnEnemyGrid)
-            }
+            this.ui.toggleEnemyGridEventListener(false);
 
             let coords;
             do {
@@ -44,9 +39,7 @@ export default class Game {
     }
 
     endGame() {
-        for (let cell of this.ui.enemyBoardDiv.children) {
-            cell.removeEventListener('click', this.ui.displayAttackOnEnemyGrid)
-        }
+        this.ui.toggleEnemyGridEventListener(false);
         this.ui.displayEndGameScreen();
     }
 

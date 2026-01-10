@@ -91,6 +91,18 @@ export default class UI {
         this.renderEnemyBoard()
     }
 
+    toggleEnemyGridEventListener(toggleOn) {
+        if (toggleOn) {
+            for (let cell of this.enemyBoardDiv.children) {
+                cell.addEventListener('click', this.displayAttackOnEnemyGrid)
+            }
+        } else {
+            for (let cell of this.enemyBoardDiv.children) {
+                cell.removeEventListener('click', this.displayAttackOnEnemyGrid)
+            }
+        }
+    }
+
     displayAttackOnEnemyGrid = (event) => {
         let cell = event.target;
         let x = cell.style.gridRow - 1;
