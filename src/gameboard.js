@@ -75,7 +75,7 @@ export default class Gameboard {
             do {
                 [x, y] = this.getRandomCoordinates()
                 zeroOrOne = Math.round(Math.random())
-                direction = zeroOrOne === 0 ? "x" : "x"
+                direction = zeroOrOne === 0 ? "x" : "y"
             } while (!this.placeShip(ship, [x, y], direction))
         }
     }
